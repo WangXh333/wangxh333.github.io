@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#0b1020" />
+  <title>实时视频推流 · WangXh333</title>
+  <link rel="stylesheet" href="live.css" />
+</head>
+<body data-mode="push">
+  <header class="live-header">
+    <a class="live-brand" href="../">WangXh333</a>
+    <div class="live-title"><span class="live-dot" aria-hidden="true"></span>实时推流</div>
+    <nav>
+      <a href="../">主页</a>
+      <a id="otherModeLink" href="index.html">去观看页</a>
+    </nav>
+  </header>
+
+  <main class="live-main">
+    <section id="joinPanel" class="join-panel">
+      <h1>开始实时推流</h1>
+      <p>在手机或电脑上打开本页，输入房间码，允许摄像头权限后即可把实时画面发送到观看页。进入后默认不发送麦克风声音，可在会议界面里打开。</p>
+      <form id="joinForm" class="join-form" novalidate>
+        <label for="roomInput">房间码</label>
+        <div class="join-row">
+          <input id="roomInput" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="例如 wxh-live-xxxx" />
+          <button type="submit" class="btn primary">开始推流</button>
+        </div>
+      </form>
+      <p id="joinError" class="join-error" hidden></p>
+      <p class="join-note">建议手机端进入房间后点“新窗口打开”，在浏览器里直接允许摄像头权限；电脑端可以直接在页面内推流。</p>
+    </section>
+
+    <section id="roomPanel" class="room-panel" hidden>
+      <div class="room-toolbar">
+        <div class="room-meta">房间：<code id="roomLabel"></code></div>
+        <div class="room-actions">
+          <button type="button" class="btn small" id="copyLinkBtn">复制观看链接</button>
+          <a class="btn small" id="openDirectLink" target="_blank" rel="noopener noreferrer">新窗口打开</a>
+          <button type="button" class="btn small ghost" id="changeRoomBtn">切换房间</button>
+        </div>
+      </div>
+      <div class="frame-wrap">
+        <iframe id="jitsiFrame" class="jitsi-frame" title="实时推流会议" allow="camera; microphone; autoplay; fullscreen; display-capture; picture-in-picture" allowfullscreen></iframe>
+        <div id="frameLoading" class="frame-loading"><div class="spinner"></div><div>正在连接推流房间…</div></div>
+      </div>
+      <p class="room-tip">请允许摄像头权限；如果内嵌页面无法启用摄像头或画面，请点上方“新窗口打开”，在浏览器中加入会议并允许摄像头。</p>
+    </section>
+  </main>
+
+  <script src="live.js"></script>
+</body>
+</html>
