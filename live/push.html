@@ -29,7 +29,11 @@
         </div>
       </form>
       <p id="joinError" class="join-error" hidden></p>
-      <p class="join-note">建议手机端进入房间后点“新窗口打开”，在浏览器里直接允许摄像头权限；电脑端可以直接在页面内推流。</p>
+      <div class="direct-box">
+        <p>手机浏览器如果内嵌页面无法启用摄像头，推荐直接打开 Jitsi 推流页：</p>
+        <button type="button" class="btn primary" id="directPushBtn">直接打开推流页（新窗口）</button>
+      </div>
+      <p class="join-note">电脑端通常可以直接在页面内推流；手机端建议使用上面的“直接打开推流页”。</p>
     </section>
 
     <section id="roomPanel" class="room-panel" hidden>

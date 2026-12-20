@@ -16,6 +16,7 @@
   var otherModeLink = document.getElementById('otherModeLink');
   var iframe = document.getElementById('jitsiFrame');
   var loading = document.getElementById('frameLoading');
+  var directPushBtn = document.getElementById('directPushBtn');
   var loadingTimer = null;
   var currentRoom = '';
 
@@ -221,6 +222,22 @@
       }
       showError('');
       showRoom(room);
+    });
+  }
+
+  if (directPushBtn) {
+    directPushBtn.addEventListener('click', function () {
+      var room = (roomInput && roomInput.value ? roomInput.value : '').trim();
+      if (!room) {
+        room = currentRoom || getSavedRoom();
+      }
+      if (!isValidRoom(room)) {
+        showError('请先填写有效的房间码（字母、数字、- 和 _，3–80 个字符）。');
+        return;
+      }
+      saveRoom(room);
+      showError('');
+      window.open(buildJitsiUrl(room), '_blank', 'noopener');
     });
   }
 
